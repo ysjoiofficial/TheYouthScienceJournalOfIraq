@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Events by the Youth Science Journal of Iraq (YSJOI): science competitions, community visits and more.">
+<title>Events | The Youth Science Journal of Iraq</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favions.png">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Orbitron:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* { box-sizing: border-box; }
+:root {
+  --bg-color:#0A0A1A; --text-color:#FFFFFF;
+  --accent-color:#00FFFF; --accent-color1:#BF00FF;
+  --accent-red:#FF0055; --accent-purple:#9900CC; --gold:#D4AF37;
+}
+html, body { width:100%; max-width:100%; overflow-x:hidden; margin:0; padding:0; }
+body { background:var(--bg-color); color:var(--text-color); font-family:'Poppins',sans-serif; }
+a { text-decoration:none; color:inherit; }
+img { max-width:100%; }
+
+/* ---------- shared chrome (same as home page) ---------- */
+header {
+  position:relative; width:100%; text-align:center; padding:10px 10px 30px; color:#f5f5f5;
+  background:url('banner.png') center center / cover no-repeat;
+  box-shadow:inset 0 0 100px #000; overflow:hidden;
+}
+header::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,0.1); }
+header h1, header h2, header p { position:relative; z-index:1; }
+header h1 { font-size:3.8em; margin:50px 0 15px; text-shadow:0 0 5px var(--accent-color),0 0 10px var(--accent-purple); }
+header h2 { font-size:1.8em; margin:0 0 10px; text-shadow:0 0 5px var(--accent-red),0 0 10px var(--accent-purple); }
+header p  { font-size:1.4em; margin:0 0 10px; text-shadow:0 0 2px var(--accent-color),0 0 8px var(--accent-purple); }
+header .site-logo { position:absolute; left:20px; top:20px; z-index:2; }
+header .site-logo img { display:block; height:175px; width:auto; object-fit:contain; }
+
+nav.sticky { position:fixed; top:0; left:0; z-index:999; width:100%; height:50px; display:flex; align-items:center;
+  background:transparent; border-bottom:1px solid transparent; }
+nav.sticky.nav-scrolled { background:rgba(10,10,26,0.95); border-bottom:1px solid rgba(0,255,255,0.2); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.nav-container { width:100%; max-width:1300px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:flex-end; }
+.language-switcher { display:flex; gap:6px; margin-right:25px; }
+.language-switcher button { padding:3px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); border-radius:8px; cursor:pointer; line-height:0; transition:.3s; }
+.language-switcher button:hover { background:rgba(0,255,255,0.15); transform:translateY(-2px); }
+.language-switcher img { width:26px; height:18px; object-fit:cover; border-radius:3px; }
+.menu-trigger { padding:6px 12px; background:rgba(255,255,255,0.05); border:1px solid var(--accent-color); border-radius:8px;
+  color:var(--accent-color); font-family:'Orbitron',sans-serif; font-size:1rem; cursor:pointer; transition:.3s; display:flex; align-items:center; gap:8px; }
+.menu-trigger:hover { background:var(--accent-color); color:#000; box-shadow:0 0 15px var(--accent-color); }
+
+.nav-overlay { max-width:80%; height:100%; width:0; position:fixed; z-index:1000; top:0; right:0;
+  background:rgba(15,15,35,0.95); backdrop-filter:blur(15px); border-left:1px solid var(--accent-color);
+  overflow-x:hidden; transition:.4s cubic-bezier(.4,0,.2,1); display:flex; flex-direction:column; padding-top:80px; }
+.nav-overlay a { padding:15px 30px; font-size:1.2rem; font-family:'Orbitron',sans-serif; color:#fff; display:block; white-space:nowrap; transition:.2s; border-bottom:1px solid rgba(255,255,255,0.05); }
+.nav-overlay a:hover { background:rgba(0,255,255,0.1); color:var(--accent-color); padding-left:40px; }
+.nav-overlay a.current { color:var(--accent-color1); }
+.close-menu { position:absolute; top:20px; left:20px; font-size:2rem; color:var(--accent-red); cursor:pointer; }
+
+.goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, iframe.skiptranslate, .goog-te-gadget { display:none !important; }
+body { top:0 !important; }
+
+.site-footer { background:#11101A; color:#CCC; padding:50px 20px 30px; text-align:center; }
+.footer-container { display:flex; flex-wrap:wrap; justify-content:center; gap:50px; margin-bottom:40px; }
+.footer-column h4 { font-family:'Orbitron',sans-serif; color:var(--accent-color); margin-bottom:15px; }
+.footer-column a { color:var(--accent-color); transition:.3s; }
+.footer-column a:hover { color:var(--accent-red); text-shadow:0 0 8px var(--accent-red); }
+.footer-bottom { font-size:.9em; opacity:.8; }
+.footer-bottom p { margin:4px 0; }
+
+/* ---------- events page ---------- */
+.events-intro { max-width:720px; margin:0 auto; padding:50px 20px 10px; text-align:center; }
+.events-intro h2 { font-family:'Orbitron',sans-serif; font-size:2.2rem; color:var(--accent-color); text-shadow:0 0 12px var(--accent-purple); margin:0 0 14px; }
+.events-intro p { color:#c9c9e3; line-height:1.7; margin:0 0 22px; }
+.jump { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+.jump a { padding:9px 18px; border-radius:30px; border:1px solid rgba(0,255,255,.4); color:var(--accent-color); font-size:.9rem; transition:.3s; }
+.jump a:hover { background:var(--accent-color); color:#000; box-shadow:0 0 15px var(--accent-color); }
+.jump a.sky-link { border-color:rgba(255,233,176,.5); color:#ffe9b0; }
+.jump a.sky-link:hover { background:#ffe9b0; color:#0c1230; box-shadow:0 0 15px rgba(255,233,176,.6); }
+.jump a.warm { border-color:rgba(255,183,150,.5); color:#ffb796; }
+.jump a.warm:hover { background:#ffb796; color:#2a1420; box-shadow:0 0 15px rgba(255,183,150,.6); }
+
+.event { max-width:1150px; margin:50px auto; padding:0 20px; scroll-margin-top:70px; }
+.event-tag { display:inline-flex; align-items:center; gap:8px; font-size:.85rem; padding:6px 14px; border-radius:30px; margin-bottom:14px; }
+.event h3 { margin:0 0 12px; line-height:1.15; }
+.event p { line-height:1.75; }
+.photo { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px; color:rgba(255,255,255,.45); font-size:.8rem; text-align:center; }
+.photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.photo i { font-size:1.6rem; }
+
+/* 1 — Competition: neon + gold, trophy energy */
+.comp { background:linear-gradient(135deg,#1E1E3F 0%,#0A0A1A 100%); border:1px solid var(--accent-color); border-radius:22px;
+  padding:38px; box-shadow:0 0 40px rgba(0,255,255,.12), inset 0 0 60px rgba(153,0,204,.12); }
+.comp .event-tag { background:rgba(255,0,85,.12); border:1px solid var(--accent-red); color:#ff6b9a; }
+.pulse { width:9px; height:9px; border-radius:50%; background:var(--accent-red); box-shadow:0 0 8px var(--accent-red); animation:pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity:.25; } }
+.comp h3 { font-family:'Orbitron',sans-serif; font-size:2.3rem; color:#fff; text-shadow:0 0 12px var(--accent-purple); }
+.comp-top { display:grid; grid-template-columns:1.1fr 1fr; gap:34px; align-items:start; }
+.comp-text p { color:#d7d7ee; margin:0 0 14px; }
+.comp-meta { display:flex; flex-wrap:wrap; gap:18px; color:var(--accent-color); font-size:.9rem; margin-bottom:18px; }
+.comp-meta i { margin-right:6px; }
+.mosaic { display:grid; grid-template-columns:repeat(2,1fr); grid-auto-rows:130px; gap:10px; }
+.mosaic .photo { border-radius:12px; border:1px solid rgba(0,255,255,.25); background:rgba(0,0,0,.35); }
+.mosaic .photo:first-child { grid-column:span 2; grid-row:span 2; }
+.winners { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:22px; align-items:end; margin:40px 0 6px; }
+.winner { --c:silver; --g:rgba(192,192,192,.15); border-radius:18px; overflow:hidden; background:rgba(0,0,0,.4); border:1px solid var(--c); box-shadow:0 0 28px var(--g); }
+.winner.w1 { --c:var(--gold); --g:rgba(212,175,55,.4); border-width:2px; }
+.winner.w3 { --c:#e09a58; --g:rgba(205,127,50,.2); }
+.winner .photo { aspect-ratio:3/4; background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(0,0,0,.3)); }
+.winner.w1 .photo { aspect-ratio:4/5; }
+.winner .photo > i.ph { font-size:2.4rem; color:var(--c); opacity:.7; }
+.badge { position:absolute; top:12px; left:12px; z-index:2; width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:rgba(10,10,26,.85); border:1px solid var(--c); color:var(--c); font-size:1.25rem; box-shadow:0 0 14px var(--g); }
+.winner-cap { padding:14px 12px 16px; text-align:center; }
+.winner-cap b { display:block; font-family:'Orbitron',sans-serif; color:var(--c); font-size:1rem; margin-bottom:4px; }
+.winner.w1 .winner-cap b { font-size:1.2rem; }
+.winner-cap span { color:#d7d7ee; font-size:.9rem; }
+.honor { text-align:center; color:#a9a9c8; font-size:.9rem; margin:18px 0 0; }
+
+/* 2 — Autism center: soft, warm, human */
+.care { background:linear-gradient(160deg,#2a1631 0%,#162447 60%,#123b44 100%); border-radius:36px; padding:44px 38px 40px;
+  border:1px solid rgba(255,183,150,.25); position:relative; }
+.care .event-tag { background:rgba(255,183,150,.14); color:#ffb796; }
+.care h3 { font-family:'Caveat',cursive; font-size:3.2rem; font-weight:600; color:#ffe3d3; }
+.care-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:40px; align-items:center; }
+.care p { color:#e6dcf0; margin:0 0 14px; }
+.care-list { list-style:none; padding:0; margin:18px 0 0; display:grid; gap:10px; }
+.care-list li { display:flex; gap:12px; align-items:flex-start; color:#e6dcf0; line-height:1.55; }
+.care-list i { color:#8fe3d0; margin-top:5px; }
+.polaroids { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; padding:10px; }
+.polaroid { background:#fff8f2; padding:10px 10px 8px; border-radius:6px; box-shadow:0 12px 28px rgba(0,0,0,.45); position:relative; }
+.polaroid:nth-child(1) { transform:rotate(-3deg); }
+.polaroid:nth-child(2) { transform:rotate(2.5deg) translateY(18px); }
+.polaroid:nth-child(3) { transform:rotate(2deg); }
+.polaroid:nth-child(4) { transform:rotate(-2.5deg) translateY(18px); }
+.polaroid .photo { aspect-ratio:1/1; background:linear-gradient(135deg,#f3d6c6,#cfe9e2); color:#8a6b5c; }
+.polaroid figcaption { font-family:'Caveat',cursive; font-size:1.25rem; color:#4a3340; text-align:center; padding-top:6px; }
+.polaroid::before { content:""; position:absolute; top:-9px; left:50%; width:64px; height:18px; transform:translateX(-50%) rotate(-3deg); background:rgba(143,227,208,.55); }
+.care-note { margin:34px auto 0; max-width:640px; text-align:center; font-family:'Caveat',cursive; font-size:1.6rem; color:#ffd9c4; line-height:1.35; }
+
+
+/* 4 — Stargazing: calm night sky */
+.sky { position:relative; overflow:hidden; border-radius:28px; padding:44px 38px; border:1px solid rgba(255,233,176,.22);
+  background:radial-gradient(circle at 88% 14%,rgba(255,233,176,.16),transparent 32%),linear-gradient(180deg,#04051a 0%,#0c1230 65%,#1d1744 100%); }
+.sky::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.85;
+  background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#ffe9b0,transparent),radial-gradient(1.5px 1.5px at 150px 20px,#fff,transparent),radial-gradient(1px 1px at 60px 130px,#cfd8ff,transparent),radial-gradient(1px 1px at 180px 110px,#fff,transparent);
+  background-size:210px 160px; }
+.sky > * { position:relative; }
+.moon { position:absolute !important; top:26px; right:30px; width:84px; height:84px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fffaf0,#e8dcc0 55%,#bfae88); box-shadow:0 0 50px rgba(255,233,176,.5); }
+.sky .event-tag { background:rgba(255,233,176,.1); border:1px solid rgba(255,233,176,.4); color:#ffe9b0; }
+.sky h3 { font-size:2.5rem; font-weight:500; letter-spacing:.5px; color:#fff4d6; max-width:80%; }
+.sky p { color:#cfd3f0; max-width:620px; margin:0 0 14px; }
+.night { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:34px 0 30px; padding-top:6px; position:relative; }
+.night::before { content:""; position:absolute; top:11px; left:8%; right:8%; height:1px; background:linear-gradient(90deg,transparent,rgba(255,233,176,.6),transparent); }
+.night div { text-align:center; position:relative; font-size:.9rem; color:#cfd3f0; line-height:1.45; }
+.night div::before { content:""; display:block; width:11px; height:11px; margin:0 auto 12px; border-radius:50%; background:#ffe9b0; box-shadow:0 0 12px #ffe9b0; }
+.night b { display:block; color:#fff4d6; font-weight:500; }
+.sky-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.sky-strip .photo { aspect-ratio:16/11; border-radius:14px; border:1px solid rgba(255,233,176,.25); background:rgba(255,255,255,.04); }
+
+@media (max-width:640px) { .winners { grid-template-columns:1fr; max-width:380px; margin-left:auto; margin-right:auto; } .winner.w1 { order:-1; } }
+
+/* 3 — Upcoming: ticket */
+.ticket { display:flex; background:rgba(255,255,255,.03); border:2px dashed rgba(191,0,255,.6); border-radius:18px; overflow:hidden; }
+.ticket-main { flex:1; padding:30px 34px; }
+.ticket .event-tag { background:rgba(191,0,255,.14); color:#d98bff; border:1px solid rgba(191,0,255,.5); }
+.ticket h3 { font-family:'Orbitron',sans-serif; font-size:1.6rem; color:var(--accent-color1); }
+.ticket p { color:#c9c9e3; margin:0; }
+.ticket-stub { width:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border-left:2px dashed rgba(191,0,255,.6);
+  background:linear-gradient(135deg,rgba(191,0,255,.18),rgba(0,255,255,.08)); font-family:'Orbitron',sans-serif; color:#fff; text-align:center; padding:10px; }
+.ticket-stub i { font-size:2rem; color:var(--accent-color); }
+
+/* coming soon */
+.soon { max-width:900px; margin:70px auto 80px; padding:0 20px; text-align:center; }
+.soon-box { padding:44px 28px; border-radius:22px; background:linear-gradient(135deg,rgba(0,255,255,.08),rgba(153,0,204,.14)); border:1px solid rgba(0,255,255,.3);
+  box-shadow:0 0 40px rgba(0,255,255,.1); }
+.soon-box i { font-size:2.4rem; color:var(--gold); text-shadow:0 0 18px var(--gold); margin-bottom:14px; }
+.soon-box h2 { font-family:'Orbitron',sans-serif; font-size:1.7rem; line-height:1.4; margin:0 0 12px; color:var(--accent-color); text-shadow:0 0 12px var(--accent-purple); }
+.soon-box p { margin:0; color:#d7d7ee; }
+.soon-box a { color:var(--accent-color); border-bottom:1px solid var(--accent-color); }
+
+@media (max-width:860px) {
+  .comp-top, .care-grid { grid-template-columns:1fr; }
+  .sky-strip { grid-template-columns:1fr; } .sky h3 { max-width:70%; }
+  .comp, .care { padding:26px 18px; }
+  .comp h3 { font-size:1.7rem; }
+  .care h3 { font-size:2.6rem; }
+  .ticket { flex-direction:column; }
+  .ticket-stub { width:auto; flex-direction:row; border-left:0; border-top:2px dashed rgba(191,0,255,.6); padding:16px; }
+  .soon-box h2 { font-size:1.3rem; }
+}
+@media (max-width:520px) {
+  header { padding:80px 15px 30px; }
+  header .site-logo { left:12px; top:12px; }
+  header .site-logo img { height:48px; }
+  header h1 { font-size:2rem; margin-top:10px; }
+  header h2 { font-size:1.2rem; }
+  header p { font-size:1rem; }
+  .language-switcher { margin-right:8px; gap:4px; }
+  .menu-trigger { padding:5px 10px; font-size:.72rem; gap:4px; white-space:nowrap; }
+  .events-intro h2 { font-size:1.6rem; }
+  .wp { width:64px; height:64px; margin-top:-36px; } .s1 .wp { width:80px; height:80px; margin-top:-46px; }
+  .sky { padding:28px 18px; } .sky h3 { font-size:1.8rem; } .moon { width:60px; height:60px; }
+  .night { grid-template-columns:1fr 1fr; gap:22px 10px; } .night::before { display:none; }
+  .step b { font-size:.75rem; }
+}
+@media (prefers-reduced-motion:reduce) { .pulse { animation:none; } * { transition:none !important; } }
+
+.album { margin-top:26px; padding-top:18px; border-top:1px solid rgba(0,255,255,.18); scroll-margin-top:90px; }
+.album-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:10px; color:#a9a9c8; font-size:.85rem; }
+.album-head b { font-family:'Orbitron',sans-serif; color:var(--accent-color); font-size:.95rem; }
+.album-strip { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:10px; max-height:230px; overflow-y:auto; padding:6px 6px 6px 2px;
+  scrollbar-width:thin; scrollbar-color:var(--accent-color) transparent; }
+.album-thumb { aspect-ratio:1/1; width:100%; position:relative; overflow:hidden; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(0,255,255,.3); background:rgba(0,0,0,.35); color:rgba(255,255,255,.4); transition:.25s; }
+.album-thumb > i, .album-img > i { position:absolute; }
+.album-thumb img, .album-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
+.album-thumb:hover, .album-thumb:focus-visible { transform:translateY(-3px) scale(1.07); border-color:var(--accent-color); box-shadow:0 0 14px rgba(0,255,255,.5); outline:none; }
+
+.album-box { display:none; position:fixed; inset:0; z-index:2000; padding:20px; flex-direction:column; align-items:center; justify-content:center;
+  background:rgba(5,5,15,.93); backdrop-filter:blur(6px); }
+.album-box:target { display:flex; }
+.album-bg { position:absolute; inset:0; cursor:zoom-out; }
+.album-box figure { position:relative; margin:0; width:min(92vw,820px); }
+.album-img { position:relative; width:100%; aspect-ratio:4/3; max-height:70vh; overflow:hidden; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  background:#11101A; border:1px solid var(--accent-color); box-shadow:0 0 40px rgba(0,255,255,.25); color:rgba(255,255,255,.35); font-size:2rem; }
+.album-img img { object-fit:contain; }
+.album-box figcaption { text-align:center; color:#d7d7ee; padding-top:12px; font-size:.95rem; }
+.album-nav { position:relative; display:flex; gap:14px; margin-top:14px; }
+.album-nav a { padding:8px 18px; border:1px solid var(--accent-color); border-radius:8px; color:var(--accent-color); font-family:'Orbitron',sans-serif; font-size:.85rem; transition:.3s; }
+.album-nav a:hover { background:var(--accent-color); color:#000; box-shadow:0 0 15px var(--accent-color); }
+.album-close { position:absolute; top:14px; right:22px; z-index:2; font-size:2.4rem; line-height:1; color:var(--accent-red); }
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({ pageLanguage:'en', includedLanguages:'en,ar,ckb', autoDisplay:false }, 'google_translate_element');
+}
+function setLanguage(lang) {
+  localStorage.setItem("siteLanguage", lang);
+  let count = 0;
+  const t = setInterval(() => {
+    const select = document.querySelector(".goog-te-combo");
+    if (select) { clearInterval(t); select.value = lang; select.dispatchEvent(new Event("change")); }
+    if (count++ > 50) clearInterval(t);
+  }, 100);
+}
+window.addEventListener("load", function () {
+  const saved = localStorage.getItem("siteLanguage");
+  if (saved && saved !== "en") setTimeout(() => setLanguage(saved), 1000);
+});
+document.addEventListener('DOMContentLoaded', function () {
+  const navbar = document.querySelector('nav.sticky'), header = document.querySelector('header');
+  if (navbar && header) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(e => navbar.classList.toggle('nav-scrolled', !e.isIntersecting));
+    }, { rootMargin: "-70px 0px 0px 0px", threshold: 0 }).observe(header);
+  }
+});
+function openNav() { document.getElementById("myNav").style.width = window.innerWidth > 768 ? "300px" : "75%"; }
+function closeNav() { document.getElementById("myNav").style.width = "0"; }
+</script>
+</head>
+
+<body>
+<nav class="sticky">
+  <div class="nav-container">
+    <div class="language-switcher">
+      <button onclick="setLanguage('en')"><img src="uk.png" alt="English"></button>
+      <button onclick="setLanguage('ckb')"><img src="kurdistan.png" alt="Kurdish"></button>
+      <button onclick="setLanguage('ar')"><img src="iraq.png" alt="Arabic"></button>
+    </div>
+    <button class="menu-trigger" onclick="openNav()">MENU <i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<header>
+  <a href="index.html" class="site-logo" aria-label="YSJOI Home"><img src="favions.png" alt="YSJOI logo"></a>
+  <h1>Events</h1>
+  <h2>Where Science Leaves the Page!</h2>
+  <p>Competitions, community visits and everything we do beyond the journal.</p>
+
+  <div id="myNav" class="nav-overlay">
+    <span class="close-menu" onclick="closeNav()">&times;</span>
+    <a href="index.html" onclick="closeNav()">HOME</a>
+    <a href="issues.html" onclick="closeNav()">ISSUES</a>
+    <a href="events.html" class="current" onclick="closeNav()">EVENTS</a>
+    <a href="contributors.html" onclick="closeNav()">CONTRIBUTORS</a>
+    <a href="credits.html" onclick="closeNav()">SOLVED QUESTIONS</a>
+    <a href="questions.html" onclick="closeNav()">QUESTION HUB</a>
+    <a href="sustain.html" onclick="closeNav()">SUSTAINABILITY</a>
+  </div>
+</header>
+<div id="google_translate_element" style="display:none;"></div>
+
+<section class="events-intro">
+  <h2>Our Events</h2>
+  <p>YSJOI is more than articles. We run competitions that put young minds to the test, and we go out into our communities to share science with the people who need it most. Take a look at what we have been up to.</p>
+  <div class="jump">
+    <a href="#competition"><i class="fas fa-trophy"></i> The Competition</a>
+
+    <a href="#next"><i class="fas fa-ticket"></i> What's Next</a>
+  </div>
+</section>
+
+
+<!-- ========== EVENT 1: COMPETITION ========== -->
+<section class="event" id="competition">
+  <div class="comp">
+    <span class="event-tag"><span class="pulse"></span>December 2nd, 2026</span>
+    <h3>The YSJOI STEM Competition</h3>
+
+    <div class="comp-top">
+      <div class="comp-text">
+        <div class="comp-meta">
+          <span><i class="fas fa-calendar-days"></i>December 2nd, 2026</span>
+          <span><i class="fas fa-location-dot"></i>Cambridge International - Capital City</span>
+          <span><i class="fas fa-users"></i>24 participants</span>
+        </div>
+        <p>24 Iraqi youth gathered to test their knowledge, speed, and critical thinking in YSJOI's first annual STEM competition. Students sat a Computer Based Test with randomised questions and computer judging; from 24 to 12 to 6 and then the last, powerful 3. They were asked questions of estimation, math and science - but one winner was chosen!</p>
+        <p>Every participant went home having tried something new, and the best of them proved that the youth of Iraq fall behind nobody else.</p>
+      </div>
+
+      <div class="mosaic">
+        <div class="photo"><img src="eventimgs/group.jpeg" alt="Competition participants"><i class="fas fa-camera"></i>Main photo<br>events/competition-1.jpg</div>
+       </div>
+    </div>
+
+    <div class="winners">
+      <div class="winner w2">
+        <div class="photo"><img src="eventimgs/2ndplace.jpeg" alt="2nd Place winner receiving their trophy""><span class="badge"><i class="fas fa-medal"></i></span><i class="fas fa-trophy ph"></i>Photo: winner receiving trophy<br>events/winner-2.jpg</div>
+        <div class="winner-cap"><b>2nd Place</b><span>Saud Nawaf</span></div>
+      </div>
+      <div class="winner w1">
+        <div class="photo"><img src="eventimgs/1stplace.jpeg" alt="1st Place winner receiving their trophy" "><span class="badge"><i class="fas fa-trophy"></i></span><i class="fas fa-trophy ph"></i>Photo: winner receiving trophy<br>events/winner-1.jpg</div>
+        <div class="winner-cap"><b>1st Place</b><span>Zhanyar Ranjdar</span></div>
+      </div>
+      <div class="winner w3">
+        <div class="photo"><img src="eventimgs/3rdplace.png" alt="3rd Place winner receiving their trophy""><span class="badge"><i class="fas fa-medal"></i></span><i class="fas fa-trophy ph"></i>Photo: winner receiving trophy<br>events/winner-3.jpg</div>
+        <div class="winner-cap"><b>3rd Place</b><span>Adam Ghazwan</span></div>
+      </div>
+    </div>
+    <p class="honor">Congratulations to all 24 participants, and thank you to our judges and supporters.</p>
+
+<div class="album" id="album">
+  <div class="album-head"><b><i class="fas fa-images"></i> Behind the Scenes</b><span>Volunteers, judges and helpers. Tap a photo.</span></div>
+
+  <div class="album-strip">
+    <a class="album-thumb" href="#alb-1"><img src="eventimgs/album-1.jpeg" alt="Behind the scenes photo 1" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-2"><img src="eventimgs/album-2.jpeg" alt="Behind the scenes photo 2" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-3"><img src="eventimgs/album-3.jpeg" alt="Behind the scenes photo 3" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-4"><img src="eventimgs/album-4.jpeg" alt="Behind the scenes photo 4" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-5"><img src="eventimgs/album-5.jpeg" alt="Behind the scenes photo 5" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-6"><img src="eventimgs/album-6.jpeg" alt="Behind the scenes photo 6" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-7"><img src="eventimgs/album-7.jpeg" alt="Behind the scenes photo 7" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-8"><img src="eventimgs/album-8.jpeg" alt="Behind the scenes photo 8" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-9"><img src="eventimgs/album-9.jpeg" alt="Behind the scenes photo 9" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-10"><img src="eventimgs/album-10.jpeg" alt="Behind the scenes photo 10" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-11"><img src="eventimgs/album-11.jpeg" alt="Behind the scenes photo 11" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-12"><img src="eventimgs/album-12.jpeg" alt="Behind the scenes photo 12" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-13"><img src="eventimgs/album-13.jpeg" alt="Behind the scenes photo 13" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-14"><img src="eventimgs/album-14.jpeg" alt="Behind the scenes photo 14" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-15"><img src="eventimgs/album-15.jpeg" alt="Behind the scenes photo 15" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-16"><img src="eventimgs/album-16.jpeg" alt="Behind the scenes photo 16" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-17"><img src="eventimgs/album-17.jpeg" alt="Behind the scenes photo 17" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-18"><img src="eventimgs/album-18.jpeg" alt="Behind the scenes photo 18" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-19"><img src="eventimgs/album-19.jpeg" alt="Behind the scenes photo 19" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-20"><img src="eventimgs/album-20.jpeg" alt="Behind the scenes photo 20" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-21"><img src="eventimgs/album-21.jpeg" alt="Behind the scenes photo 21" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-22"><img src="eventimgs/album-22.jpeg" alt="Behind the scenes photo 22" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-23"><img src="eventimgs/album-23.jpeg" alt="Behind the scenes photo 23" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-24"><img src="eventimgs/album-24.jpeg" alt="Behind the scenes photo 24" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+    <a class="album-thumb" href="#alb-25"><img src="eventimgs/album-25.jpeg" alt="Behind the scenes photo 25" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></a>
+  </div>
+
+  <div class="album-box" id="alb-1">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-1.jpeg" alt="Behind the scenes photo 1" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-25">&larr; Prev</a><a href="#alb-2">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-2">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-2.jpeg" alt="Behind the scenes photo 2" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-1">&larr; Prev</a><a href="#alb-3">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-3">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-3.jpeg" alt="Behind the scenes photo 3" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-2">&larr; Prev</a><a href="#alb-4">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-4">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-4.jpeg" alt="Behind the scenes photo 4" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-3">&larr; Prev</a><a href="#alb-5">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-5">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-5.jpeg" alt="Behind the scenes photo 5" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-4">&larr; Prev</a><a href="#alb-6">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-6">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-6.jpeg" alt="Behind the scenes photo 6" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-5">&larr; Prev</a><a href="#alb-7">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-7">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-7.jpeg" alt="Behind the scenes photo 7" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-6">&larr; Prev</a><a href="#alb-8">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-8">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-8.jpeg" alt="Behind the scenes photo 8" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-7">&larr; Prev</a><a href="#alb-9">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-9">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-9.jpeg" alt="Behind the scenes photo 9" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-8">&larr; Prev</a><a href="#alb-10">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-10">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-10.jpeg" alt="Behind the scenes photo 10" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-9">&larr; Prev</a><a href="#alb-11">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-11">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-11.jpeg" alt="Behind the scenes photo 11" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-10">&larr; Prev</a><a href="#alb-12">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-12">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-12.jpeg" alt="Behind the scenes photo 12" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-11">&larr; Prev</a><a href="#alb-13">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-13">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-13.jpeg" alt="Behind the scenes photo 13" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-12">&larr; Prev</a><a href="#alb-14">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-14">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-14.jpeg" alt="Behind the scenes photo 14" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-13">&larr; Prev</a><a href="#alb-15">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-15">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-15.jpeg" alt="Behind the scenes photo 15" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-14">&larr; Prev</a><a href="#alb-16">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-16">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-16.jpeg" alt="Behind the scenes photo 16" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-15">&larr; Prev</a><a href="#alb-17">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-17">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-17.jpeg" alt="Behind the scenes photo 17" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-16">&larr; Prev</a><a href="#alb-18">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-18">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-18.jpeg" alt="Behind the scenes photo 18" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-17">&larr; Prev</a><a href="#alb-19">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-19">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-19.jpeg" alt="Behind the scenes photo 19" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-18">&larr; Prev</a><a href="#alb-20">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-20">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-20.jpeg" alt="Behind the scenes photo 20" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-19">&larr; Prev</a><a href="#alb-21">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-21">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-21.jpeg" alt="Behind the scenes photo 21" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-20">&larr; Prev</a><a href="#alb-22">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-22">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-22.jpeg" alt="Behind the scenes photo 22" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-21">&larr; Prev</a><a href="#alb-23">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-23">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-23.jpeg" alt="Behind the scenes photo 23" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-22">&larr; Prev</a><a href="#alb-24">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-24">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-24.jpeg" alt="Behind the scenes photo 24" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-23">&larr; Prev</a><a href="#alb-25">Next &rarr;</a></div>
+  </div>
+  <div class="album-box" id="alb-25">
+    <a class="album-bg" href="#album" aria-label="Close"></a>
+    <a class="album-close" href="#album" aria-label="Close">&times;</a>
+    <figure><div class="album-img"><img src="eventimgs/album-25.jpeg" alt="Behind the scenes photo 25" loading="lazy" onerror="this.remove()"><i class="fas fa-camera"></i></div></figure>
+    <div class="album-nav"><a href="#alb-24">&larr; Prev</a><a href="#alb-1">Next &rarr;</a></div>
+  </div>
+</div>
+</section>
+
+
+<!-- ========== UPCOMING ========== -->
+<section class="event" id="next">
+  <div class="ticket">
+    <div class="ticket-main">
+      <span class="event-tag"><i class="fas fa-hourglass-half"></i> Upcoming</span>
+      <h3>Our Next Event</h3>
+      <p>Details are being finalized. Follow the journal and our monthly issues to be the first to know when and where.</p>
+    </div>
+    <div class="ticket-stub"><i class="fas fa-ticket"></i>Details<br>TBA</div>
+  </div>
+</section>
+
+<!-- ========== COMING SOON ========== -->
+<section class="soon">
+  <div class="soon-box">
+    <i class="fas fa-lightbulb"></i>
+    <h2>The YSJOI Team is always brainstorming! More Events Coming Soon</h2>
+    <p>Have an idea or want to help us host one? Write to <a href="mailto:ysjoiofficial@gmail.com">YSJOIofficial@gmail.com</a>.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h4>General Contact</h4>
+      <p>Email: <a href="mailto:ysjoiofficial@gmail.com">YSJOIofficial@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Youth Science Journal of Iraq</p>
+    <p>© 2025 Satvik M. Bhure</p>
+  </div>
+</footer>
+</body>
+</html>

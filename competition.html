@@ -1551,11 +1551,11 @@ window.addEventListener("load", function () {
   <span class="close-menu" onclick="closeNav()">&times;</span>
   <a href="index.html" onclick="closeNav()">HOME</a>
   <a href="issues.html" onclick="closeNav()">ISSUES</a>
-  <a href="questions.html" onclick="closeNav()">QUESTION HUB</a>
+  <a href="events.html" onclick="closeNav()">EVENTS</a>
   <a href="contributors.html" onclick="closeNav()">CONTRIBUTORS</a>
   <a href="credits.html" onclick="closeNav()">SOLVED QUESTIONS</a>
+  <a href="questions.html" onclick="closeNav()">QUESTION HUB</a>
               <a href="sustain.html" onclick="closeNav()">SUSTAINABILITY</a>
-  <a href="competition.html" onclick="closeNav()">COMPETITION</a>
 
 
 </div>
@@ -1620,9 +1620,9 @@ window.onclick = function(event) {
    </div>
    <div class="boom-msg" id="boom-msg">
     <div style="font-size:3rem">🧪💥</div>
-    <h2>Thanks for playing! Unfortunately, you didnt make it to the next round.</h2>
+    <h2>Thanks for playing!</h2>
     <p class="sub" id="boom-p"></p>
-    <p class="sub" style="color:var(--accent-color)">Every great scientist has a few explosions on their record. You'll get it next time!</p>
+    <p class="sub" style="color:var(--accent-color)">Every great scientist has a few explosions on their record. Yours just happened on the internet.</p>
     <button class="comp-btn alt" id="b-replay" style="width:auto;padding:10px 26px"><i class="fas fa-rotate-right"></i> Mix them again</button>
    </div>
   </div>
@@ -1657,12 +1657,29 @@ $("b-start").onclick = async () => {
     $("f-key").value = "";
     const begin = () => { t0 = Date.now();
       timer = setInterval(() => { const x = Math.floor((Date.now()-t0)/1000); $("q-time").textContent = String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0"); }, 1000);
-      render(); show("s-quiz"); };
+      closing = false; render(); show("s-quiz"); schedulePoll(); };
     if (r.round > 1) { $("g-title").textContent = "Congratulations!"; $("g-msg").textContent = "You made it through to Round " + r.round + ". Good luck!"; $("b-go").onclick = begin; $("b-go").classList.remove("hide"); show("s-go"); fireworks(true); }
     else begin();
   } catch (err) { e.textContent = err.message && err.message !== "Failed to fetch" ? err.message : "Could not reach the server. Try again."; }
   b.disabled = false; b.textContent = "START";
 };
+let pollT = 0, closing = false;
+function schedulePoll(){
+  clearTimeout(pollT);
+  pollT = setTimeout(async () => {
+    try { const r = await api({action:"status"}); if (r.ok && r.open === false) { autoClose(); return; } } catch (e) {}
+    if (!closing) schedulePoll();
+  }, 8000 + Math.random()*4000);
+}
+async function autoClose(){
+  if (closing) return; closing = true; clearTimeout(pollT); clearInterval(timer);
+  $("b-next").disabled = $("b-back").disabled = true; $("e-quiz").textContent = "The competition has been closed. Submitting your answers...";
+  for (let i = 0; i < 4; i++) {
+    try { const r = await api({action:"submit", token, answers:ans}); if (r.ok || r.error) break; }
+    catch (e) { await new Promise(x => setTimeout(x, 2000)); }
+  }
+  end("Time's up!", "The organizers have closed the competition, so your answers so far were submitted. Thank you for taking part!", "fa-hourglass-end");
+}
 function end(title, msg, icon){ $("d-title").textContent = title; $("d-msg").textContent = msg; $("d-icon").className = "fas " + icon; show("s-done"); }
 function render(){
   const q = Q[idx]; $("q-count").textContent = "QUESTION " + (idx+1) + " / " + Q.length;
@@ -1675,6 +1692,7 @@ function render(){
 }
 $("b-back").onclick = () => { idx--; render(); };
 $("b-next").onclick = async () => {
+  if (closing) return;
   if (idx < Q.length-1) { idx++; render(); return; }
   const missing = ans.findIndex(a => a === null);
   if (missing > -1 && !confirm("Question " + (missing+1) + " is unanswered. Submit anyway?")) { idx = missing; render(); return; }
@@ -1682,7 +1700,7 @@ $("b-next").onclick = async () => {
   try {
     const r = await api({action:"submit", token, answers:ans});
     if (!r.ok) throw new Error(r.error);
-    clearInterval(timer); show("s-done");
+    closing = true; clearTimeout(pollT); clearInterval(timer); show("s-done");
   } catch (err) { $("e-quiz").textContent = (err.message && err.message !== "Failed to fetch" ? err.message : "Connection problem. Press submit again.") ; b.disabled = false; b.textContent = "SUBMIT"; }
 };
 </script>
